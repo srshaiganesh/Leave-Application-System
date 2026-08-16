@@ -1,0 +1,40 @@
+-------------------------------------------------------------------------------
+Test set: com.example.leaveapplication.service.LeaveServiceImplTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 2, Skipped: 0, Time elapsed: 1.185 s <<< FAILURE! -- in com.example.leaveapplication.service.LeaveServiceImplTest
+com.example.leaveapplication.service.LeaveServiceImplTest.cannotCancelAnotherEmployeesPendingRequest -- Time elapsed: 1.047 s <<< ERROR!
+org.mockito.exceptions.misusing.MissingMethodInvocationException: 
+
+when() requires an argument which has to be 'a method call on a mock'.
+For example:
+    when(mock.getArticles()).thenReturn(articles);
+
+Also, this error might show up because:
+1. you stub either of: final/private/native/equals()/hashCode() methods.
+   Those methods *cannot* be stubbed/verified.
+   Mocking methods declared on non-public parent classes is not supported.
+2. inside when() you don't call method on mock but on some other object.
+
+	at com.example.leaveapplication.service.LeaveServiceImplTest.cannotCancelAnotherEmployeesPendingRequest(LeaveServiceImplTest.java:117)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+com.example.leaveapplication.service.LeaveServiceImplTest.onlyPendingRequestsCanBeCancelled -- Time elapsed: 0.007 s <<< ERROR!
+org.mockito.exceptions.misusing.MissingMethodInvocationException: 
+
+when() requires an argument which has to be 'a method call on a mock'.
+For example:
+    when(mock.getArticles()).thenReturn(articles);
+
+Also, this error might show up because:
+1. you stub either of: final/private/native/equals()/hashCode() methods.
+   Those methods *cannot* be stubbed/verified.
+   Mocking methods declared on non-public parent classes is not supported.
+2. inside when() you don't call method on mock but on some other object.
+
+	at com.example.leaveapplication.service.LeaveServiceImplTest.onlyPendingRequestsCanBeCancelled(LeaveServiceImplTest.java:102)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+

@@ -1,0 +1,62 @@
+### Create employee
+POST http://localhost:8080/api/employees
+Content-Type: application/json
+
+{
+  "name": "Alice",
+  "email": "alice@example.com"
+}
+
+### Create manager (treated as an employee in this assignment)
+POST http://localhost:8080/api/employees
+Content-Type: application/json
+
+{
+  "name": "Manager Mike",
+  "email": "mike@example.com"
+}
+
+### Check balances
+GET http://localhost:8080/api/employees/1/leave-balance
+
+### Apply leave
+POST http://localhost:8080/api/leaves/employees/1
+Content-Type: application/json
+
+{
+  "leaveType": "ANNUAL",
+  "startDate": "2026-08-20",
+  "endDate": "2026-08-22",
+  "reason": "Family trip"
+}
+
+### Show overlap error (use dates that overlap request 1)
+POST http://localhost:8080/api/leaves/employees/1
+Content-Type: application/json
+
+{
+  "leaveType": "CASUAL",
+  "startDate": "2026-08-21",
+  "endDate": "2026-08-23",
+  "reason": "Personal work"
+}
+
+### Pending requests
+GET http://localhost:8080/api/leaves/pending
+
+### Approve request 1 as manager 2
+POST http://localhost:8080/api/leaves/1/approve
+Content-Type: application/json
+
+{
+  "managerId": 2
+}
+
+### Employee leave history
+GET http://localhost:8080/api/leaves/employees/1/history
+
+### Audit trail
+GET http://localhost:8080/api/leaves/1/audit
+
+### Check balance after approval
+GET http://localhost:8080/api/employees/1/leave-balance
